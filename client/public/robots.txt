@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://axivorengineering.com/sitemap.xml
