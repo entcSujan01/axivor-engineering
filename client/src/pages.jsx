@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "./router";
 import { services, groups, steps, team } from "./content";
-import { HeroReel, Head, Cards, Steps, Reasons, Faqs, servicePhotos } from "./ui";
+import { HeroReel, Head, Cards, Steps, Reasons, Faqs, Regions, servicePhotos } from "./ui";
 import heroSite from "./assets/hero.jpg";
 import planImg from "./assets/plan.jpg";
 import secondOpinionImg from "./assets/service-second-opinion.jpg";
@@ -38,6 +38,19 @@ export const Home = () => (
         </div>
       </section>
     ))}
+
+    <section className="alt">
+      <div className="wrap">
+        <div className="sec-head">
+          <div>
+            <span className="spec">Global Coverage</span>
+            <h2>Regions we serve</h2>
+          </div>
+          <p>Delivering CAD drafting, BIM modeling, detailing, and estimating aligned with local codes, units, and time zones.</p>
+        </div>
+        <Regions />
+      </div>
+    </section>
 
     <section>
       <div className="wrap">

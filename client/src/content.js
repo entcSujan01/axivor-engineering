@@ -187,3 +187,11 @@ export const team = [
   ["Ar. Sunita Maharjan", "Architecture, CAD & BIM Lead", "10 years · AutoCAD / Revit / 3D", "AutoCAD drafting, Revit/BIM modeling, documentation, and photorealistic visualization", "team-2.jpg"],
   ["Er. Bikash Adhikari", "Estimating & Quantity Takeoff Lead", "11 years · BOQ & Cost Takeoffs", "Structured Excel takeoffs, technical reports, bid-set audits, and scope verification", "team-3.jpg"],
 ];
+
+export const regions = [
+  { code: "US", name: "United States", subtitle: "Imperial (ft-in) · ACI / AIA", zone: "EST / PST overlap" },
+  { code: "UK", name: "United Kingdom", subtitle: "Metric (mm/m) · BS / Eurocode", zone: "GMT / BST overlap" },
+  { code: "AU", name: "Australia", subtitle: "Metric (mm/m) · AS Standards", zone: "AEST / AWST overlap" },
+  { code: "NP", name: "Nepal", subtitle: "Metric / Feet · NBC & IS Codes", zone: "UTC+5:45 HQ" },
+  { code: "AE", name: "Dubai (UAE)", subtitle: "Metric (mm/m) · BS / ACI / DM", zone: "GST direct overlap" },
+];

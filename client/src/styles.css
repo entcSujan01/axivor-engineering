@@ -300,6 +300,31 @@ nav a[aria-current]{color:var(--head);border-bottom:2px solid var(--brass)}
 .pagehead h1{color:#fff;margin-bottom:14px}
 .pagehead p{max-width:60ch;margin:0;font-size:1.12rem;color:rgba(255,255,255,.86)}
 
+/* Global Regions Grid */
+.regions-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.region-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--green);
+  border-radius:2px;
+  padding:20px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.region-card:hover{
+  border-color:var(--brass);
+  transform:translateY(-2px);
+  box-shadow:0 12px 24px rgba(13,64,58,.08);
+}
+.region-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.region-flag{width:44px;height:27px;border:1px solid var(--line);border-radius:2px;display:block;flex-shrink:0}
+.region-code{font:500 .7rem var(--mono);color:var(--brass);letter-spacing:.1em;padding:2px 6px;border:1px solid var(--line);background:var(--soft)}
+.region-card h3{margin:0;font-size:1.06rem;color:var(--head)}
+.region-sub{margin:0;font-size:.86rem;color:var(--mute);line-height:1.4}
+.region-zone{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font:500 .7rem var(--mono);color:var(--head);text-transform:uppercase;letter-spacing:.05em}
+
 /* Architectural Spec Trust Strip */
 .trust{background:var(--surface);border-bottom:1px solid var(--line)}
 .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
@@ -616,6 +641,7 @@ footer{background:var(--surface);padding:60px 0 28px;font-size:.96rem;border-top
 @media(max-width:980px){
   .hero-reel{min-height:76vh}
   .reel-tabs{grid-template-columns:repeat(3,1fr)}
+  .regions-grid{grid-template-columns:repeat(2,1fr)}
   .split,.detail,.two,.faq-layout{grid-template-columns:1fr;gap:36px}
   .faq-side{position:static}
   .cards,.team-grid,.steps,.trust .wrap,.foot{grid-template-columns:1fr 1fr}
@@ -629,7 +655,7 @@ footer{background:var(--surface);padding:60px 0 28px;font-size:.96rem;border-top
 }
 @media(max-width:600px){
   .wrap{padding:0 18px}
-  .cards,.team-grid,.steps,.trust .wrap,.foot{grid-template-columns:1fr}
+  .cards,.team-grid,.steps,.trust .wrap,.foot,.regions-grid{grid-template-columns:1fr}
   .reel-controls-inner{grid-template-columns:1fr;padding:12px 18px}
   .reel-tabs{grid-template-columns:repeat(2,1fr)}
   .compare-table{display:block;overflow-x:auto}

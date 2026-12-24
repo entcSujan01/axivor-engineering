@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "./router";
-import { services, steps, reasons, faqs } from "./content";
+import { services, steps, reasons, faqs, regions } from "./content";
 import imgAutoCad from "./assets/plan.jpg";
 import imgRevitBim from "./assets/service-cad-takeoff.jpg";
 import imgStructural from "./assets/service-build-oversight.jpg";
@@ -190,3 +190,89 @@ export const Faqs = ({ limit }) =>
       <p>{a}</p>
     </details>
   ));
+
+const FlagIcon = ({ code }) => {
+  switch (code) {
+    case "US":
+      return (
+        <svg viewBox="0 0 60 36" className="region-flag" aria-hidden="true">
+          <rect width="60" height="36" fill="#fff" />
+          {[0, 5.54, 11.08, 16.62, 22.15, 27.69, 33.23].map((y) => (
+            <rect key={y} y={y} width="60" height="2.77" fill="#b22234" />
+          ))}
+          <rect width="26" height="19.4" fill="#3c3b6e" />
+          {[3, 8, 13, 18, 23].map((cx) =>
+            [3.2, 8.2, 13.2, 17].map((cy) => (
+              <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="1" fill="#fff" />
+            ))
+          )}
+        </svg>
+      );
+    case "UK":
+      return (
+        <svg viewBox="0 0 60 36" className="region-flag" aria-hidden="true">
+          <rect width="60" height="36" fill="#012169" />
+          <path d="M0 0L60 36M60 0L0 36" stroke="#fff" strokeWidth="7" />
+          <path d="M0 0L60 36M60 0L0 36" stroke="#c8102e" strokeWidth="3.5" />
+          <path d="M30 0V36M0 18H60" stroke="#fff" strokeWidth="10" />
+          <path d="M30 0V36M0 18H60" stroke="#c8102e" strokeWidth="6" />
+        </svg>
+      );
+    case "AU":
+      return (
+        <svg viewBox="0 0 60 36" className="region-flag" aria-hidden="true">
+          <rect width="60" height="36" fill="#012169" />
+          <g transform="scale(0.5)">
+            <path d="M0 0L60 36M60 0L0 36" stroke="#fff" strokeWidth="7" />
+            <path d="M0 0L60 36M60 0L0 36" stroke="#c8102e" strokeWidth="3.5" />
+            <path d="M30 0V36M0 18H60" stroke="#fff" strokeWidth="10" />
+            <path d="M30 0V36M0 18H60" stroke="#c8102e" strokeWidth="6" />
+          </g>
+          <circle cx="15" cy="27" r="3" fill="#fff" />
+          <circle cx="44" cy="10" r="1.8" fill="#fff" />
+          <circle cx="51" cy="16" r="1.7" fill="#fff" />
+          <circle cx="44" cy="26" r="2" fill="#fff" />
+          <circle cx="38" cy="17" r="1.7" fill="#fff" />
+          <circle cx="47" cy="21" r="1.1" fill="#fff" />
+        </svg>
+      );
+    case "NP":
+      return (
+        <svg viewBox="0 0 60 36" className="region-flag" aria-hidden="true">
+          <rect width="60" height="36" fill="#f3f2ee" />
+          <g transform="translate(17,2)">
+            <polygon points="0,0 26,16 11,16 26,32 0,32" fill="#dc143c" stroke="#003893" strokeWidth="2.2" />
+            <circle cx="8" cy="11" r="2.8" fill="#fff" />
+            <circle cx="8" cy="24" r="3.4" fill="#fff" />
+          </g>
+        </svg>
+      );
+    case "AE":
+      return (
+        <svg viewBox="0 0 60 36" className="region-flag" aria-hidden="true">
+          <rect width="60" height="12" fill="#00732f" />
+          <rect y="12" width="60" height="12" fill="#fff" />
+          <rect y="24" width="60" height="12" fill="#000" />
+          <rect width="15" height="36" fill="#ff0000" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+};
+
+export const Regions = () => (
+  <div className="regions-grid">
+    {regions.map((r) => (
+      <div className="region-card" key={r.code}>
+        <div className="region-top">
+          <FlagIcon code={r.code} />
+          <span className="region-code">{r.code}</span>
+        </div>
+        <h3>{r.name}</h3>
+        <p className="region-sub">{r.subtitle}</p>
+        <span className="region-zone">{r.zone}</span>
+      </div>
+    ))}
+  </div>
+);
