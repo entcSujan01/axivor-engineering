@@ -70,7 +70,7 @@ export const Home = () => (
             <li>Clear RFI / assumption log noting any drawing gaps or conflicts</li>
             <li>Senior engineer QC sign-off on every sheet before delivery</li>
           </ul>
-          <Link className="btn" to="service-cad-takeoff">See CAD &amp; BIM drafting</Link>
+          <Link className="btn" to="service-autocad-drafting">See AutoCAD drafting</Link>
         </div>
       </div>
     </section>
@@ -115,10 +115,10 @@ export const Services = () => {
       />
       <section>
         <div className="wrap">
-          <div className="filter-bar" role="tablist" aria-label="Filter services by audience">
-            <button type="button" className={`filter-btn ${filter === "all" ? "active" : ""}`} onClick={() => setFilter("all")}>All Services (6)</button>
-            <button type="button" className={`filter-btn ${filter === "firm" ? "active" : ""}`} onClick={() => setFilter("firm")}>Firms &amp; Contractors</button>
-            <button type="button" className={`filter-btn ${filter === "both" ? "active" : ""}`} onClick={() => setFilter("both")}>Design &amp; 3D Support</button>
+          <div className="filter-bar" role="tablist" aria-label="Filter services by category">
+            <button type="button" className={`filter-btn ${filter === "all" ? "active" : ""}`} onClick={() => setFilter("all")}>All Services (8)</button>
+            <button type="button" className={`filter-btn ${filter === "firm" ? "active" : ""}`} onClick={() => setFilter("firm")}>Drafting, BIM &amp; Estimating (5)</button>
+            <button type="button" className={`filter-btn ${filter === "both" ? "active" : ""}`} onClick={() => setFilter("both")}>3D, Docs &amp; Retainers (3)</button>
           </div>
           <Cards group={filter} />
         </div>

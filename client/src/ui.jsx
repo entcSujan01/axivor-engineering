@@ -1,35 +1,38 @@
 import { useEffect, useState } from "react";
 import { Link } from "./router";
 import { services, steps, reasons, faqs } from "./content";
-import imgSecondOpinion from "./assets/service-second-opinion.jpg";
-import imgBoqCheck from "./assets/service-boq-check.jpg";
-import imgHomeDesign from "./assets/service-home-design.jpg";
-import imgBuildOversight from "./assets/service-build-oversight.jpg";
-import imgCadTakeoff from "./assets/service-cad-takeoff.jpg";
+import imgAutoCad from "./assets/plan.jpg";
+import imgRevitBim from "./assets/service-cad-takeoff.jpg";
+import imgStructural from "./assets/service-build-oversight.jpg";
+import imgTakeoff from "./assets/service-boq-check.jpg";
+import imgQaQc from "./assets/service-second-opinion.jpg";
 import img3dViz from "./assets/service-3d-viz.jpg";
+import imgTechDocs from "./assets/service-home-design.jpg";
+import imgRetainer from "./assets/hero.jpg";
 
 export const servicePhotos = {
-  "second-opinion": imgSecondOpinion,
-  "boq-check": imgBoqCheck,
-  "home-design": imgHomeDesign,
-  "build-oversight": imgBuildOversight,
-  "cad-takeoff": imgCadTakeoff,
+  "autocad-drafting": imgAutoCad,
+  "revit-bim": imgRevitBim,
+  "structural-detailing": imgStructural,
+  "quantity-takeoff": imgTakeoff,
+  "drawing-qaqc": imgQaQc,
   "3d-visualization": img3dViz,
+  "technical-docs": imgTechDocs,
+  "dedicated-retainer": imgRetainer,
 };
 
 const groupLabels = {
-  firm: "Firms & GCs",
-  both: "All Clients",
-  nrn: "Retainer",
+  firm: "Core Service",
+  both: "Studio & Retainer",
 };
 
 const reelScenes = [
-  { slug: "cad-takeoff", label: "CAD & BIM", caption: "Clean layered DWG & Revit drafting built strictly to your office standards." },
-  { slug: "boq-check", label: "Quantity Takeoff", caption: "Formula-linked Excel takeoffs and BOQs that help you bid faster with confidence." },
-  { slug: "second-opinion", label: "Drawing QC", caption: "Independent senior redline checks to catch clashes before permit or bid issue." },
-  { slug: "3d-visualization", label: "3D Visualization", caption: "Photorealistic exterior & interior renders ready for client presentations." },
-  { slug: "home-design", label: "Design Support", caption: "Coordinated residential plans, elevations, sections, and drafting packages." },
-  { slug: "build-oversight", label: "Retainer Team", caption: "Dedicated offshore drafting capacity with 24–48 hr turnaround and NDA protection." },
+  { slug: "autocad-drafting", label: "AutoCAD", caption: "PDF/sketch to CAD, redline updates, and clean as-built drawings to your standards." },
+  { slug: "revit-bim", label: "Revit / BIM", caption: "Coordinated 3D Revit modeling and accurate CAD-to-BIM conversions." },
+  { slug: "structural-detailing", label: "Rebar & BBS", caption: "Shop drawings, rebar placement details, and bar bending schedules." },
+  { slug: "quantity-takeoff", label: "Takeoffs", caption: "Formula-linked Excel quantity takeoffs and cost estimating workbooks." },
+  { slug: "drawing-qaqc", label: "QA/QC Review", caption: "Independent constructability and redline reviews before permit or bid issue." },
+  { slug: "3d-visualization", label: "3D & Docs", caption: "Photorealistic renders, technical reports, and dedicated monthly retainers." },
 ];
 
 export const HeroReel = () => {
@@ -130,7 +133,7 @@ export const Head = ({ eyebrow = "Axivor Engineering", title, text }) => (
 );
 
 export const Cards = ({ group }) => {
-  const list = services.filter((s) => !group || group === "all" || s.group === group || s.group === "both");
+  const list = services.filter((s) => !group || group === "all" || s.group === group);
   return (
     <div className="cards">
       {list.map((s) => {
