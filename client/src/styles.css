@@ -76,8 +76,15 @@ header{
   z-index:20;
 }
 .bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:74px;gap:16px}
-.brand{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none;font-size:1.05rem}
-.brand small{display:block;font-family:var(--mono);font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.brand{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0}
+.brand-logo{display:block;height:44px;width:auto;max-width:none}
+.logo-dark{display:none}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .logo-light{display:none}
+  :root:not([data-theme=light]) .logo-dark{display:block}
+}
+:root[data-theme=dark] .logo-light{display:none}
+:root[data-theme=dark] .logo-dark{display:block}
 nav{display:flex;gap:26px;align-items:center}
 nav a:not(.btn){
   text-decoration:none;
@@ -299,6 +306,46 @@ nav a[aria-current]{color:var(--head);border-bottom:2px solid var(--brass)}
 .pagehead .wrap{position:relative;z-index:1}
 .pagehead h1{color:#fff;margin-bottom:14px}
 .pagehead p{max-width:60ch;margin:0;font-size:1.12rem;color:rgba(255,255,255,.86)}
+
+/* Track Record Metrics Band */
+.metrics-band{
+  background:var(--green-deep);
+  color:#fff;
+  padding:56px 0;
+  border-top:3px solid var(--brass);
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.metric-card{
+  border-left:2px solid var(--brass-soft);
+  padding:6px 0 6px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.metric-val{
+  font:700 clamp(2.1rem,3.6vw,3rem)/1.05 var(--display);
+  color:#fff;
+  letter-spacing:-0.02em;
+}
+.metric-label{
+  font:600 .98rem var(--display);
+  color:var(--brass-soft);
+}
+.metric-note{
+  font:400 .76rem var(--mono);
+  color:rgba(255,255,255,.74);
+  letter-spacing:.03em;
+}
+.project-region{
+  display:block;
+  font:500 .7rem var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  color:var(--brass);
+  margin-bottom:6px;
+}
+.project-card .meta b{font-size:.86rem;font-family:var(--mono);font-weight:500}
 
 /* Global Regions Grid */
 .regions-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
@@ -644,7 +691,7 @@ footer{background:var(--surface);padding:60px 0 28px;font-size:.96rem;border-top
   .regions-grid{grid-template-columns:repeat(2,1fr)}
   .split,.detail,.two,.faq-layout{grid-template-columns:1fr;gap:36px}
   .faq-side{position:static}
-  .cards,.team-grid,.steps,.trust .wrap,.foot{grid-template-columns:1fr 1fr}
+  .cards,.team-grid,.steps,.trust .wrap,.foot,.metrics-grid{grid-template-columns:1fr 1fr}
   .trust-item{border-bottom:1px solid var(--line)}
   .tl-row{grid-template-columns:1fr;gap:14px}
   .tl-num{border-right:none;border-bottom:1px solid var(--line);padding:0 0 12px}
@@ -655,7 +702,8 @@ footer{background:var(--surface);padding:60px 0 28px;font-size:.96rem;border-top
 }
 @media(max-width:600px){
   .wrap{padding:0 18px}
-  .cards,.team-grid,.steps,.trust .wrap,.foot,.regions-grid{grid-template-columns:1fr}
+  .brand-logo{height:36px}
+  .cards,.team-grid,.steps,.trust .wrap,.foot,.regions-grid,.metrics-grid{grid-template-columns:1fr}
   .reel-controls-inner{grid-template-columns:1fr;padding:12px 18px}
   .reel-tabs{grid-template-columns:repeat(2,1fr)}
   .compare-table{display:block;overflow-x:auto}

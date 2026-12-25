@@ -44,7 +44,7 @@ export default function Contact() {
             <label>Country / Time Zone<input name="country" maxLength={80} placeholder="e.g. USA (EST), UK (GMT), Australia (AEST)" /></label>
             <label>Service<select name="projectType">{services.map((s) => <option key={s.slug}>{s.name}</option>)}</select></label>
             <label>Project Stage<select name="stage"><option>One-off project / test task</option><option>Active bid / takeoff</option><option>Ongoing drafting retainer</option><option>Design / permit preparation</option></select></label>
-            <label>Project Brief &amp; Deadline<textarea name="message" rows={5} required maxLength={3000} placeholder="Share software format (AutoCAD/Revit/Excel), Imperial or Metric, sheet count, and target turnaround." /></label>
+            <label>Project Brief &amp; Deadline<textarea name="message" rows={5} required maxLength={3000} placeholder="Share software format (AutoCAD/Excel/PDF), Imperial or Metric, sheet count, and target turnaround." /></label>
             <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <label className="check"><input type="checkbox" required /> <span>I agree to the <Link to="privacy">privacy notice</Link>. NDA available on request.</span></label>
             <button className="btn" disabled={busy}>{busy ? "Sending…" : "Send project brief"}</button>

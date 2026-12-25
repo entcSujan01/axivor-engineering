@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link } from "./router";
-import { services, steps, reasons, faqs, regions } from "./content";
+import { services, steps, reasons, faqs, regions, metrics, projects } from "./content";
 import imgAutoCad from "./assets/plan.jpg";
-import imgRevitBim from "./assets/service-cad-takeoff.jpg";
 import imgStructural from "./assets/service-build-oversight.jpg";
 import imgTakeoff from "./assets/service-boq-check.jpg";
 import imgQaQc from "./assets/service-second-opinion.jpg";
 import img3dViz from "./assets/service-3d-viz.jpg";
 import imgTechDocs from "./assets/service-home-design.jpg";
 import imgRetainer from "./assets/hero.jpg";
+import logoHeader from "./assets/axivor-logo-header.svg";
+import logoHeaderReversed from "./assets/axivor-logo-header-reversed.svg";
 
 export const servicePhotos = {
   "autocad-drafting": imgAutoCad,
-  "revit-bim": imgRevitBim,
   "structural-detailing": imgStructural,
   "quantity-takeoff": imgTakeoff,
   "drawing-qaqc": imgQaQc,
@@ -28,11 +28,11 @@ const groupLabels = {
 
 const reelScenes = [
   { slug: "autocad-drafting", label: "AutoCAD", caption: "PDF/sketch to CAD, redline updates, and clean as-built drawings to your standards." },
-  { slug: "revit-bim", label: "Revit / BIM", caption: "Coordinated 3D Revit modeling and accurate CAD-to-BIM conversions." },
   { slug: "structural-detailing", label: "Rebar & BBS", caption: "Shop drawings, rebar placement details, and bar bending schedules." },
   { slug: "quantity-takeoff", label: "Takeoffs", caption: "Formula-linked Excel quantity takeoffs and cost estimating workbooks." },
   { slug: "drawing-qaqc", label: "QA/QC Review", caption: "Independent constructability and redline reviews before permit or bid issue." },
-  { slug: "3d-visualization", label: "3D & Docs", caption: "Photorealistic renders, technical reports, and dedicated monthly retainers." },
+  { slug: "3d-visualization", label: "3D Visuals", caption: "Photorealistic exterior and interior renders for approvals and marketing." },
+  { slug: "dedicated-retainer", label: "Retainers", caption: "Technical documentation and dedicated monthly drafting or estimating capacity." },
 ];
 
 export const HeroReel = () => {
@@ -110,17 +110,17 @@ export const HeroReel = () => {
   );
 };
 
-export const Logo = () => (
-  <>
-    <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" strokeLinecap="round">
-      <path d="M50 3V14M46 28L24 76M54 28L76 76" strokeWidth="9" />
-      <circle cx="50" cy="23" r="9" strokeWidth="7" />
-      <path d="M19 74L29 79L17 96ZM81 74L71 79L83 96Z" fill="currentColor" stroke="none" />
-      <path d="M6 62H94M6 52V72M94 52V72" stroke="#c99a3c" strokeWidth="5" />
-    </svg>
-    <span>Axivor<small>Engineering</small></span>
-  </>
-);
+export const Logo = ({ reversed = false }) => {
+  if (reversed) {
+    return <img className="brand-logo" src={logoHeaderReversed} alt="Axivor Engineering" />;
+  }
+  return (
+    <>
+      <img className="brand-logo logo-light" src={logoHeader} alt="Axivor Engineering" />
+      <img className="brand-logo logo-dark" src={logoHeaderReversed} alt="Axivor Engineering" />
+    </>
+  );
+};
 
 export const Head = ({ eyebrow = "Axivor Engineering", title, text }) => (
   <div className="pagehead">
@@ -273,6 +273,40 @@ export const Regions = () => (
         <p className="region-sub">{r.subtitle}</p>
         <span className="region-zone">{r.zone}</span>
       </div>
+    ))}
+  </div>
+);
+
+export const Metrics = () => (
+  <div className="metrics-grid">
+    {metrics.map((m) => (
+      <div className="metric-card" key={m.label}>
+        <strong className="metric-val">{m.value}</strong>
+        <span className="metric-label">{m.label}</span>
+        <span className="metric-note">{m.note}</span>
+      </div>
+    ))}
+  </div>
+);
+
+export const Projects = () => (
+  <div className="cards">
+    {projects.map((p) => (
+      <article className="card project-card" key={p.code}>
+        <div className="card-media">
+          <img src={servicePhotos[p.photo]} alt={p.title} loading="lazy" />
+          <span className="card-code">{p.code}</span>
+          <span className="card-tag">{p.category}</span>
+        </div>
+        <div className="card-body">
+          <span className="project-region">{p.region}</span>
+          <h3>{p.title}</h3>
+          <p>{p.summary}</p>
+          <div className="meta">
+            <b>{p.scope}</b>
+          </div>
+        </div>
+      </article>
     ))}
   </div>
 );

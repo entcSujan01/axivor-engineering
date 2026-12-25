@@ -20,25 +20,6 @@ export const services = [
     excludes: "Professional engineering (PE/SE) stamping. Your Engineer of Record reviews and signs off.",
   },
   {
-    slug: "revit-bim",
-    group: "firm",
-    name: "Revit / BIM Modeling & CAD-to-BIM",
-    price: "$150–650",
-    time: "4–10 days",
-    summary: "Accurate Revit 3D models, CAD-to-BIM conversions, and coordinated drawing sheets ready for multi-discipline collaboration.",
-    includes: [
-      "LOD 200–350 architectural and structural Revit modeling",
-      "CAD-to-BIM conversion from legacy 2D DWG or PDF sets",
-      "Sheet extraction, schedules, and basic clash awareness",
-    ],
-    needs: [
-      "Reference DWG/PDF drawings or point-cloud/survey brief",
-      "Required LOD, Revit version, and family/template standards",
-      "Deliverable list (RVT, IFC, NWC, and/or PDF sheets)",
-    ],
-    excludes: "MEP fabrication modeling unless quoted separately, and PE/Architect stamping.",
-  },
-  {
     slug: "structural-detailing",
     group: "firm",
     name: "Structural Detailing & Bar Bending Schedules",
@@ -108,7 +89,7 @@ export const services = [
       "One structured revision round based on marked-up comments",
     ],
     needs: [
-      "Plans/elevations or SketchUp/Revit base model",
+      "Plans/elevations or SketchUp 3D base model",
       "Material palette and reference imagery",
       "Preferred camera angles and output resolution",
     ],
@@ -139,14 +120,14 @@ export const services = [
     name: "Dedicated Remote Drafter or Estimator",
     price: "$600–1,800 / mo",
     time: "24–48 hr turnaround",
-    summary: "Monthly retainer giving your practice reliable, NDA-protected CAD, BIM, detailing, or estimating capacity without hiring overhead.",
+    summary: "Monthly retainer giving your practice reliable, NDA-protected CAD, detailing, or estimating capacity without hiring overhead.",
     includes: [
       "Dedicated drafter or estimator plus senior engineer QC review",
       "Priority task queue with weekly hours & deliverable log",
       "Direct Slack, Teams, or email collaboration under your NDA",
     ],
     needs: [
-      "Your studio CAD/BIM or estimating templates",
+      "Your studio CAD or estimating templates",
       "Expected weekly hours or recurring task volume",
       "Preferred communication channel and time-zone window",
     ],
@@ -163,7 +144,7 @@ export const steps = [
   ["Send your brief & files", "Share PDFs, sketches, or bid sets with your standards and target deadline. NDA available upfront."],
   ["Receive a fixed quote", "Within 24 hours we confirm exact scope, unit system, fixed USD fee, and delivery date in writing."],
   ["Drafted & senior-checked", "One specialist prepares the deliverable; a senior civil/architectural lead performs a line-by-line QC check."],
-  ["Delivered in your format", "Get clean DWG, Revit, Excel, PDF reports, or high-res renders—plus a quick handover call in your time zone."],
+  ["Delivered in your format", "Get clean DWG, Excel, PDF reports, or high-res renders—plus a quick handover call in your time zone."],
 ];
 
 export const reasons = [
@@ -175,7 +156,7 @@ export const reasons = [
 
 export const faqs = [
   ["Can you stamp drawings for US, UK, Canada, or Australian permits?", "No. We are an independent engineering & drafting support team—not your local Engineer of Record. Your licensed PE/SE/Chartered Engineer reviews and stamps the final set."],
-  ["Which software and drawing standards do you support?", "AutoCAD (DWG), Revit, SketchUp, Lumion/Enscape, Bluebeam PDF markups, and formula-linked Excel takeoff/BBS workbooks in both Imperial (ft-in) and Metric (mm/m) units."],
+  ["Which software and drawing standards do you support?", "AutoCAD (DWG), SketchUp, Lumion/Enscape, Bluebeam PDF markups, and formula-linked Excel takeoff/BBS workbooks in both Imperial (ft-in) and Metric (mm/m) units."],
   ["How do international payments and retainers work?", "Fixed-price projects begin with a 40–50% deposit and the balance upon final delivery review. Monthly retainers are billed via standard international invoice (bank wire, Wise, or Payoneer)."],
   ["Will you sign an NDA and protect our client files?", "Yes. We routinely sign mutual or client-supplied NDAs. Files are used strictly for your project and never shared, reused, or added to public portfolios without written approval."],
   ["What time zones do you overlap with?", "We are based in Nepal (UTC+5:45), giving natural morning/afternoon overlap with Europe, the UK, the Middle East, and Australia, plus flexible evening handover calls for US/Canada teams."],
@@ -184,7 +165,7 @@ export const faqs = [
 
 export const team = [
   ["Er. Rajesh Shrestha", "Lead Structural Engineer & QC Lead", "14 years · Senior Structural Review", "Structural detailing, BBS, constructability review, and two-signature QC sign-off", "team-1.jpg"],
-  ["Ar. Sunita Maharjan", "Architecture, CAD & BIM Lead", "10 years · AutoCAD / Revit / 3D", "AutoCAD drafting, Revit/BIM modeling, documentation, and photorealistic visualization", "team-2.jpg"],
+  ["Ar. Sunita Maharjan", "Architecture, CAD & 3D Lead", "10 years · AutoCAD / 3D Visuals", "AutoCAD drafting, technical documentation, and photorealistic visualization", "team-2.jpg"],
   ["Er. Bikash Adhikari", "Estimating & Quantity Takeoff Lead", "11 years · BOQ & Cost Takeoffs", "Structured Excel takeoffs, technical reports, bid-set audits, and scope verification", "team-3.jpg"],
 ];
 
@@ -194,4 +175,68 @@ export const regions = [
   { code: "AU", name: "Australia", subtitle: "Metric (mm/m) · AS Standards", zone: "AEST / AWST overlap" },
   { code: "NP", name: "Nepal", subtitle: "Metric / Feet · NBC & IS Codes", zone: "UTC+5:45 HQ" },
   { code: "AE", name: "Dubai (UAE)", subtitle: "Metric (mm/m) · BS / ACI / DM", zone: "GST direct overlap" },
+];
+
+export const metrics = [
+  { value: "30+", label: "Engineers & Drafters", note: "Civil, structural, CAD & estimating" },
+  { value: "500+", label: "Projects Completed", note: "Freelancing & on-site combined" },
+  { value: "5", label: "Global Markets", note: "US · UK · AU · Nepal · Dubai" },
+  { value: "24 hr", label: "Quote Turnaround", note: "Fixed USD scope in writing" },
+];
+
+export const projects = [
+  {
+    code: "PRJ—01",
+    title: "Multi-Unit Townhouse Permit & As-Built CAD Set",
+    region: "Texas, USA",
+    category: "AutoCAD Drafting",
+    photo: "autocad-drafting",
+    summary: "Converted 28 marked-up PDF sheets and site sketches into layered Imperial DWG permit and as-built drawings aligned with client AIA standards.",
+    scope: "28 Sheets · 4-Day Delivery",
+  },
+  {
+    code: "PRJ—02",
+    title: "Commercial Warehouse Rebar & BBS Package",
+    region: "Dubai, UAE",
+    category: "Structural Detailing",
+    photo: "structural-detailing",
+    summary: "Prepared footing, column, and tie-beam reinforcement shop drawings with a complete bar bending schedule (BBS) and steel tonnage summary.",
+    scope: "BS/ACI · 110 MT Steel",
+  },
+  {
+    code: "PRJ—03",
+    title: "Residential Subdivision Concrete & Finishes Takeoff",
+    region: "London, UK",
+    category: "Quantity Takeoff",
+    photo: "quantity-takeoff",
+    summary: "Delivered a formula-linked Excel BOQ covering earthwork, concrete, masonry, and internal finishes plus an RFI log flagging 9 drawing gaps.",
+    scope: "Metric BOQ · 3-Day Bid Turnaround",
+  },
+  {
+    code: "PRJ—04",
+    title: "Contemporary Villa Exterior & Interior Visuals",
+    region: "Sydney, Australia",
+    category: "3D Visualization",
+    photo: "3d-visualization",
+    summary: "Produced 5 high-resolution daylight and dusk architectural renders from 2D CAD elevations to accelerate client and council approval.",
+    scope: "5 Renders · 1 Revision Round",
+  },
+  {
+    code: "PRJ—05",
+    title: "3-Storey RCC Frame Constructability & QA/QC Audit",
+    region: "Kathmandu, Nepal",
+    category: "Drawing QA/QC",
+    photo: "drawing-qaqc",
+    summary: "Completed an independent architectural and structural redline review catching beam-column clashes and missing lintel details prior to excavation.",
+    scope: "Redline Report · Senior Signed",
+  },
+  {
+    code: "PRJ—06",
+    title: "Ongoing Shop Drawing & Estimating Desk",
+    region: "Melbourne, Australia",
+    category: "Dedicated Retainer",
+    photo: "dedicated-retainer",
+    summary: "Embedded a dedicated drafter and estimating lead supporting weekly tender takeoffs, redline updates, and method statements under NDA.",
+    scope: "Monthly Retainer · 24–48 hr SLA",
+  },
 ];

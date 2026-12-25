@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "./router";
 import { services, groups, steps, team } from "./content";
-import { HeroReel, Head, Cards, Steps, Reasons, Faqs, Regions, servicePhotos } from "./ui";
+import { HeroReel, Head, Cards, Steps, Reasons, Faqs, Regions, Metrics, Projects, servicePhotos } from "./ui";
 import heroSite from "./assets/hero.jpg";
 import planImg from "./assets/plan.jpg";
 import secondOpinionImg from "./assets/service-second-opinion.jpg";
@@ -39,6 +39,25 @@ export const Home = () => (
       </section>
     ))}
 
+    <section className="metrics-band">
+      <div className="wrap">
+        <Metrics />
+      </div>
+    </section>
+
+    <section>
+      <div className="wrap">
+        <div className="sec-head">
+          <div>
+            <span className="spec">Selected Portfolio</span>
+            <h2>Previous works</h2>
+          </div>
+          <p>Sample freelancing and on-site engineering deliverables completed for clients across the US, UK, Australia, Nepal, and Dubai.</p>
+        </div>
+        <Projects />
+      </div>
+    </section>
+
     <section className="alt">
       <div className="wrap">
         <div className="sec-head">
@@ -46,7 +65,7 @@ export const Home = () => (
             <span className="spec">Global Coverage</span>
             <h2>Regions we serve</h2>
           </div>
-          <p>Delivering CAD drafting, BIM modeling, detailing, and estimating aligned with local codes, units, and time zones.</p>
+          <p>Delivering CAD drafting, detailing, estimating, and documentation aligned with local codes, units, and time zones.</p>
         </div>
         <Regions />
       </div>
@@ -79,7 +98,7 @@ export const Home = () => (
           <h2>Ready to drop straight into your workflow.</h2>
           <p>Every package arrives clean, coordinated, and documented—not half-finished drafts that force your team to redraw everything.</p>
           <ul className="checklist">
-            <li>Layered DWG, Revit, or formula-linked Excel matched to your template</li>
+            <li>Layered DWG or formula-linked Excel matched to your template</li>
             <li>Clear RFI / assumption log noting any drawing gaps or conflicts</li>
             <li>Senior engineer QC sign-off on every sheet before delivery</li>
           </ul>
@@ -129,8 +148,8 @@ export const Services = () => {
       <section>
         <div className="wrap">
           <div className="filter-bar" role="tablist" aria-label="Filter services by category">
-            <button type="button" className={`filter-btn ${filter === "all" ? "active" : ""}`} onClick={() => setFilter("all")}>All Services (8)</button>
-            <button type="button" className={`filter-btn ${filter === "firm" ? "active" : ""}`} onClick={() => setFilter("firm")}>Drafting, BIM &amp; Estimating (5)</button>
+            <button type="button" className={`filter-btn ${filter === "all" ? "active" : ""}`} onClick={() => setFilter("all")}>All Services (7)</button>
+            <button type="button" className={`filter-btn ${filter === "firm" ? "active" : ""}`} onClick={() => setFilter("firm")}>Drafting, Detailing &amp; Estimating (4)</button>
             <button type="button" className={`filter-btn ${filter === "both" ? "active" : ""}`} onClick={() => setFilter("both")}>3D, Docs &amp; Retainers (3)</button>
           </div>
           <Cards group={filter} />
