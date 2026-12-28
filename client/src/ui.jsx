@@ -1,4 +1,3 @@
-import { useRef, useState } from "react";
 import { Link } from "./router";
 import { services, steps, reasons, faqs, regions, metrics, projects } from "./content";
 import imgAutoCad from "./assets/plan.jpg";
@@ -26,76 +25,36 @@ const groupLabels = {
   both: "Studio & Retainer",
 };
 
-export const HeroReel = () => {
-  const videoRef = useRef(null);
-  const [paused, setPaused] = useState(false);
-  const [muted, setMuted] = useState(true);
+export const HeroReel = () => (
+  <div className="hero-reel" aria-label="Axivor Engineering hero showcase video">
+    <video
+      className="hero-video"
+      src="/hero-video.mp4"
+      poster={imgRetainer}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="auto"
+    />
+    <div className="hero-scrim" aria-hidden="true" />
+    <div className="hero-grid-overlay" aria-hidden="true" />
 
-  const togglePlay = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      v.play().catch(() => { });
-      setPaused(false);
-    } else {
-      v.pause();
-      setPaused(true);
-    }
-  };
-
-  const toggleMute = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = !v.muted;
-    setMuted(v.muted);
-  };
-
-  return (
-    <div className="hero-reel" aria-label="Axivor Engineering hero showcase video">
-      <video
-        ref={videoRef}
-        className="hero-video"
-        src="/hero-video.mp4"
-        poster={imgRetainer}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-      />
-      <div className="hero-scrim" aria-hidden="true" />
-      <div className="hero-grid-overlay" aria-hidden="true" />
-
-      <div className="hero-inner">
-        <div className="wrap">
-          <div className="hero-copy">
-            <span className="spec light">Global Offshore Engineering Desk</span>
-            <h1>Your offshore engineering desk.</h1>
-            <p className="hero-lead">Senior-checked AutoCAD drafting, structural detailing, quantity takeoffs, drawing QA/QC, and 3D visualization for clients worldwide.</p>
-            <div className="hero-actions">
-              <Link className="btn brass" to="contact">Request a fixed quote</Link>
-              <Link className="btn line" to="services">Explore all services</Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="reel-controls">
-        <div className="hero-video-bar">
-          <span className="hero-video-label">Axivor Engineering · Global Delivery</span>
-          <div className="reel-meta">
-            <button type="button" className="reel-btn" onClick={toggleMute}>
-              {muted ? "Unmute" : "Mute"}
-            </button>
-            <button type="button" className="reel-btn" onClick={togglePlay}>
-              {paused ? "Play" : "Pause"}
-            </button>
+    <div className="hero-inner">
+      <div className="wrap">
+        <div className="hero-copy">
+          <span className="spec light">Global Offshore Engineering Desk</span>
+          <h1>Your offshore engineering desk.</h1>
+          <p className="hero-lead">Senior-checked AutoCAD drafting, structural detailing, quantity takeoffs, drawing QA/QC, and 3D visualization for clients worldwide.</p>
+          <div className="hero-actions">
+            <Link className="btn brass" to="contact">Request a fixed quote</Link>
+            <Link className="btn line" to="services">Explore all services</Link>
           </div>
         </div>
       </div>
     </div>
-  );
-};
+  </div>
+);
 
 export const Logo = ({ reversed = false }) => {
   if (reversed) {
