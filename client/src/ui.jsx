@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "./router";
 import { services, steps, reasons, faqs, regions, metrics, projects } from "./content";
 import imgAutoCad from "./assets/plan.jpg";
@@ -26,50 +26,52 @@ const groupLabels = {
   both: "Studio & Retainer",
 };
 
-const reelScenes = [
-  { slug: "autocad-drafting", label: "AutoCAD", caption: "PDF/sketch to CAD, redline updates, and clean as-built drawings to your standards." },
-  { slug: "structural-detailing", label: "Rebar & BBS", caption: "Shop drawings, rebar placement details, and bar bending schedules." },
-  { slug: "quantity-takeoff", label: "Takeoffs", caption: "Formula-linked Excel quantity takeoffs and cost estimating workbooks." },
-  { slug: "drawing-qaqc", label: "QA/QC Review", caption: "Independent constructability and redline reviews before permit or bid issue." },
-  { slug: "3d-visualization", label: "3D Visuals", caption: "Photorealistic exterior and interior renders for approvals and marketing." },
-  { slug: "dedicated-retainer", label: "Retainers", caption: "Technical documentation and dedicated monthly drafting or estimating capacity." },
-];
-
 export const HeroReel = () => {
-  const [index, setIndex] = useState(0);
+  const videoRef = useRef(null);
   const [paused, setPaused] = useState(false);
+  const [muted, setMuted] = useState(true);
 
-  useEffect(() => {
-    if (paused) return undefined;
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % reelScenes.length);
-    }, 2500); // 6 scenes × 2.5s = 15s full demo loop
-    return () => clearInterval(timer);
-  }, [paused]);
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play().catch(() => { });
+      setPaused(false);
+    } else {
+      v.pause();
+      setPaused(true);
+    }
+  };
 
-  const current = reelScenes[index];
+  const toggleMute = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setMuted(v.muted);
+  };
 
   return (
-    <div className="hero-reel" aria-label="Axivor Engineering 15-second service showcase">
-      {reelScenes.map((scene, i) => (
-        <img
-          key={scene.slug}
-          src={servicePhotos[scene.slug]}
-          alt={scene.label}
-          className={`reel-layer ${i === index ? "active" : ""} ${paused ? "paused" : ""}`}
-        />
-      ))}
+    <div className="hero-reel" aria-label="Axivor Engineering hero showcase video">
+      <video
+        ref={videoRef}
+        className="hero-video"
+        src="/hero-video.mp4"
+        poster={imgRetainer}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+      />
       <div className="hero-scrim" aria-hidden="true" />
       <div className="hero-grid-overlay" aria-hidden="true" />
 
       <div className="hero-inner">
         <div className="wrap">
           <div className="hero-copy">
-            <span className="spec light">
-              Reel {String(index + 1).padStart(2, "0")} / 06 — {current.label}
-            </span>
+            <span className="spec light">Global Offshore Engineering Desk</span>
             <h1>Your offshore engineering desk.</h1>
-            <p className="hero-lead">{current.caption}</p>
+            <p className="hero-lead">Senior-checked AutoCAD drafting, structural detailing, quantity takeoffs, drawing QA/QC, and 3D visualization for clients worldwide.</p>
             <div className="hero-actions">
               <Link className="btn brass" to="contact">Request a fixed quote</Link>
               <Link className="btn line" to="services">Explore all services</Link>
@@ -79,28 +81,13 @@ export const HeroReel = () => {
       </div>
 
       <div className="reel-controls">
-        <div className="reel-controls-inner">
-          <div className="reel-tabs" role="tablist" aria-label="Service showcase scenes">
-            {reelScenes.map((scene, i) => {
-              const cls = i === index ? `reel-tab active${paused ? " paused" : ""}` : i < index ? "reel-tab done" : "reel-tab";
-              return (
-                <button
-                  key={scene.slug}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === index}
-                  className={cls}
-                  onClick={() => setIndex(i)}
-                >
-                  <span className="reel-tab-label">{String(i + 1).padStart(2, "0")} {scene.label}</span>
-                  <span className="reel-tab-bar"><span key={i === index ? index : "idle"} className="reel-tab-fill" /></span>
-                </button>
-              );
-            })}
-          </div>
+        <div className="hero-video-bar">
+          <span className="hero-video-label">Axivor Engineering · Global Delivery</span>
           <div className="reel-meta">
-            <span>15s Demo · {String(index + 1).padStart(2, "0")}/06</span>
-            <button type="button" className="reel-btn" onClick={() => setPaused((p) => !p)}>
+            <button type="button" className="reel-btn" onClick={toggleMute}>
+              {muted ? "Unmute" : "Mute"}
+            </button>
+            <button type="button" className="reel-btn" onClick={togglePlay}>
               {paused ? "Play" : "Pause"}
             </button>
           </div>
